@@ -1,17 +1,34 @@
-<p align="center">
-  <img src="https://media.giphy.com/media/XeGBgGGTVk514aGI0D/giphy.gif" />
-  <h1 align="center" style="font-size: 48px;">🔗 Flutter Parsed text</h1>
-  <h5 align="center">
-A Flutter package to parse text and extract parts using predefined types like <code>url</code>, <code>phone</code> and <code>email</code> and also supports <code>Regex</code>.</h5>
-</p>
+# flutter_parsed_text_ce
 
+[![pub package](https://img.shields.io/pub/v/flutter_parsed_text_ce.svg)](https://pub.dev/packages/flutter_parsed_text_ce)
+
+A maintained fork of [flutter_parsed_text](https://pub.dev/packages/flutter_parsed_text) by Fayeed Pawaskar, which has not been released since 2021. Parse text into styled, tappable parts using `url`, `phone`, `email` or your own regex (mentions, hashtags, ...). Same API.
+
+## Switching from flutter_parsed_text
+
+```yaml
+dependencies:
+  flutter_parsed_text_ce: ^2.3.0
+```
+
+```dart
+import 'package:flutter_parsed_text_ce/flutter_parsed_text.dart';
+```
+
+## What's new in this fork
+
+- Tap recognizers are disposed (no more leaks on every rebuild)
+- `textScaler`, and text follows the system font size by default
+- Taps outside matches are not swallowed when no `onTap` is set (#54 by @ToniHeiss)
+- `renderText` without a `display` key shows the matched text instead of `null`
+- `const` constructor, Dart 3, real tests
 
 ## Usage 💻
 
-To use this package, add `flutter_parsed_text` as a [dependency in your pubspec.yaml file](https://flutter.io/platform-plugins/).
+To use this package, add `flutter_parsed_text_ce` as a [dependency in your pubspec.yaml file](https://flutter.io/platform-plugins/).
 
 ```dart
-import 'package:flutter_parsed_text/flutter_parsed_text.dart';
+import 'package:flutter_parsed_text_ce/flutter_parsed_text.dart';
 ```
 
 ## Working ⚙️
@@ -141,3 +158,15 @@ See the [flutter_parsed_text.dart](https://github.com/fayeed/flutter_parsed_text
 ## Issues and feedback 💭
 
 If you have any suggestion for including a feature or if something doesn't work, feel free to open a Github [issue](https://github.com/fayeed/flutter_parsed_text/issues) for us to have a discussion on it.
+
+
+## FAQ
+
+**Is flutter_parsed_text still maintained?**
+The original package has not had a release since 2021. `flutter_parsed_text_ce` is a maintained fork with the same API.
+
+**How do I make @mentions or #hashtags tappable in Flutter?**
+Add a `MatchText(pattern: r'#\w+', onTap: ...)` to `parse`. Use `renderText` to show a different text than the raw match.
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/flutter_parsed_text_ce/issues).

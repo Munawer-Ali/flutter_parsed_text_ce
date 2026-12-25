@@ -1,3 +1,14 @@
+## 2.3.0
+
+First release as `flutter_parsed_text_ce`, a maintained fork of `flutter_parsed_text` 2.2.1.
+
+- Requires Dart 3.4 / Flutter 3.22.
+- Tap recognizers are disposed.
+- `textScaler`; `textScaleFactor` is deprecated and no longer defaults to 1.0, so the system text size is respected.
+- Do not consume tap events if no `onTap` is provided (#54 by @ToniHeiss).
+- `renderText` docs (#51 by @junedr375); missing `display` falls back to the match.
+- `const` constructor.
+
 ## [2.2.1]
 
 - Fixes the issue where having an empty list of parse (MatchText) or not being able to find the mapping for the pattern lead the widget to crash.

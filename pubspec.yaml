@@ -1,7 +1,14 @@
-name: flutter_parsed_text
-description: A Flutter package to parse text and make them into multiple Flutter Text widget.
-version: 2.2.1
-homepage: https://github.com/fayeed/flutter_parsed_text
+name: flutter_parsed_text_ce
+description: >-
+  Maintained fork of flutter_parsed_text. Parse text with regex into tappable, styled spans for Flutter: urls, emails, phones, mentions, hashtags.
+version: 2.3.0
+repository: https://github.com/Munawer-Ali/flutter_parsed_text_ce
+issue_tracker: https://github.com/Munawer-Ali/flutter_parsed_text_ce/issues
+topics:
+  - text
+  - regex
+  - link
+  - richtext
 
 environment:
   sdk: ^3.4.0

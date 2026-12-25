@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_parsed_text/flutter_parsed_text.dart';
+import 'package:flutter_parsed_text_ce/flutter_parsed_text.dart';
 import 'package:url_launcher/url_launcher.dart' show canLaunch, launch;
 
 main() {
@@ -117,7 +117,6 @@ class _MainAppState extends State<MainApp> {
                     showDialog(
                       context: context,
                       builder: (BuildContext context) {
-                        Map<String, String> map = Map<String, String>();
                         RegExp customRegExp = RegExp(r"\[(@[^:]+):([^\]]+)\]");
                         Match match = customRegExp.firstMatch(url)!;
                         // return object of type Dialog
@@ -126,9 +125,9 @@ class _MainAppState extends State<MainApp> {
                           content: new Text("${match.group(1)!} clicked."),
                           actions: <Widget>[
                             // usually buttons at the bottom of the dialog
-                            new FlatButton(
-                              child: new Text("Close"),
-                              onPressed: () {},
+                            TextButton(
+                              child: const Text("Close"),
+                              onPressed: () => Navigator.of(context).pop(),
                             ),
                           ],
                         );
@@ -155,9 +154,9 @@ class _MainAppState extends State<MainApp> {
                           content: new Text("$url clicked."),
                           actions: <Widget>[
                             // usually buttons at the bottom of the dialog
-                            new FlatButton(
-                              child: new Text("Close"),
-                              onPressed: () {},
+                            TextButton(
+                              child: const Text("Close"),
+                              onPressed: () => Navigator.of(context).pop(),
                             ),
                           ],
                         );
