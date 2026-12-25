@@ -1,7 +1,7 @@
 part of flutter_parsed_text;
 
 /// Parse text and make them into multiple Flutter Text widgets
-class ParsedText extends StatelessWidget {
+class ParsedText extends StatefulWidget {
   /// If non-null, the style to use for the global text.
   ///
   /// It takes a [TextStyle] object as it's property to style all the non links text objects.
@@ -40,7 +40,12 @@ class ParsedText extends StatelessWidget {
   ///
   /// For example, if the text scale factor is 1.5, text will be 50% larger than
   /// the specified font size.
-  final double textScaleFactor;
+  @Deprecated('Use textScaler instead')
+  final double? textScaleFactor;
+
+  /// The font scaling strategy to use. Defaults to the [MediaQuery] text
+  /// scaler, so the system font size is respected.
+  final TextScaler? textScaler;
 
   /// An optional maximum number of lines for the text to span, wrapping if necessary.
   /// If the text exceeds the given number of lines, it will be truncated according
@@ -74,7 +79,7 @@ class ParsedText extends StatelessWidget {
   /// [text] paramtere should not be null and is always required.
   /// If the [style] argument is null, the text will use the style from the
   /// closest enclosing [DefaultTextStyle].
-  ParsedText({
+  const ParsedText({
     Key? key,
     required this.text,
     this.parse = const <MatchText>[],
@@ -83,7 +88,8 @@ class ParsedText extends StatelessWidget {
     this.textDirection,
     this.softWrap = true,
     this.overflow = TextOverflow.clip,
-    this.textScaleFactor = 1.0,
+    @Deprecated('Use textScaler instead') this.textScaleFactor,
+    this.textScaler,
     this.strutStyle,
     this.textWidthBasis = TextWidthBasis.parent,
     this.maxLines,
@@ -93,7 +99,45 @@ class ParsedText extends StatelessWidget {
   }) : super(key: key);
 
   @override
+  State<ParsedText> createState() => _ParsedTextState();
+}
+
+class _ParsedTextState extends State<ParsedText> {
+  final List<TapGestureRecognizer> _recognizers = [];
+
+  TapGestureRecognizer _recognizer(VoidCallback onTap) {
+    final recognizer = TapGestureRecognizer()..onTap = onTap;
+    _recognizers.add(recognizer);
+    return recognizer;
+  }
+
+  void _disposeRecognizers() {
+    for (final recognizer in _recognizers) {
+      recognizer.dispose();
+    }
+    _recognizers.clear();
+  }
+
+  @override
+  void dispose() {
+    _disposeRecognizers();
+    super.dispose();
+  }
+
+  TextScaler? get _textScaler {
+    if (widget.textScaler != null) return widget.textScaler;
+    // ignore: deprecated_member_use_from_same_package
+    final factor = widget.textScaleFactor;
+    return factor == null ? null : TextScaler.linear(factor);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    _disposeRecognizers();
+    final text = widget.text;
+    final parse = widget.parse;
+    final style = widget.style;
+    final regexOptions = widget.regexOptions;
     // Seperate each word and create a new Array
     String newString = text;
 
@@ -144,25 +188,26 @@ class ParsedText extends StatelessWidget {
 
         if (mapping != null) {
           if (mapping.renderText != null) {
-            Map<String, String> result = mapping.renderText!(str: matchText, pattern: pattern);
+            Map<String, String> result =
+                mapping.renderText!(str: matchText, pattern: pattern);
 
             TapGestureRecognizer? recognizer;
 
             if (mapping.onTap != null) {
-              recognizer = TapGestureRecognizer();
-              recognizer.onTap = () {
+              recognizer = _recognizer(() {
                 final value = result['value'] ?? matchText;
                 mapping.onTap?.call(value);
-              };
+              });
             }
 
             widget = TextSpan(
-              text: "${result['display']}",
+              text: result['display'] ?? matchText,
               style: mapping.style != null ? mapping.style : style,
               recognizer: recognizer,
             );
           } else if (mapping.renderWidget != null) {
-            Widget child = mapping.renderWidget!(text: matchText, pattern: mapping.pattern!);
+            Widget child = mapping.renderWidget!(
+                text: matchText, pattern: mapping.pattern!);
 
             if (mapping.onTap != null) {
               child = GestureDetector(
@@ -179,10 +224,7 @@ class ParsedText extends StatelessWidget {
             TapGestureRecognizer? recognizer;
 
             if (mapping.onTap != null) {
-              recognizer = TapGestureRecognizer();
-              recognizer.onTap = () {
-                mapping.onTap!(matchText);
-              };
+              recognizer = _recognizer(() => mapping.onTap!(matchText));
             }
 
             widget = TextSpan(
@@ -194,7 +236,7 @@ class ParsedText extends StatelessWidget {
         } else {
           widget = TextSpan(
             text: "$matchText",
-            style: this.style,
+            style: style,
           );
         }
 
@@ -205,35 +247,36 @@ class ParsedText extends StatelessWidget {
       onNonMatch: (String text) {
         widgets.add(TextSpan(
           text: "$text",
-          style: this.style,
+          style: style,
         ));
 
         return '';
       },
     );
 
-    if (selectable) {
+    if (widget.selectable) {
       return SelectableText.rich(
         TextSpan(children: <InlineSpan>[...widgets], style: style),
-        maxLines: maxLines,
-        strutStyle: strutStyle,
-        textWidthBasis: textWidthBasis,
-        textAlign: alignment,
-        textDirection: textDirection,
-        onTap: onTap as void Function()?,
+        maxLines: widget.maxLines,
+        strutStyle: widget.strutStyle,
+        textWidthBasis: widget.textWidthBasis,
+        textAlign: widget.alignment,
+        textDirection: widget.textDirection,
+        textScaler: _textScaler,
+        onTap: widget.onTap == null ? null : () => widget.onTap!(),
       );
     }
 
-    return RichText(
-      softWrap: softWrap,
-      overflow: overflow,
-      textScaleFactor: textScaleFactor,
-      maxLines: maxLines,
-      strutStyle: strutStyle,
-      textWidthBasis: textWidthBasis,
-      textAlign: alignment,
-      textDirection: textDirection,
-      text: TextSpan(
+    return Text.rich(
+      softWrap: widget.softWrap,
+      overflow: widget.overflow,
+      textScaler: _textScaler,
+      maxLines: widget.maxLines,
+      strutStyle: widget.strutStyle,
+      textWidthBasis: widget.textWidthBasis,
+      textAlign: widget.alignment,
+      textDirection: widget.textDirection,
+      TextSpan(
         text: '',
         children: <InlineSpan>[...widgets],
         style: style,
