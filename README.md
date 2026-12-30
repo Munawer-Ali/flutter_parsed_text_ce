@@ -4,11 +4,13 @@
 
 A maintained fork of [flutter_parsed_text](https://pub.dev/packages/flutter_parsed_text) by Fayeed Pawaskar, which has not been released since 2021. Parse text into styled, tappable parts using `url`, `phone`, `email` or your own regex (mentions, hashtags, ...). Same API.
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/flutter_parsed_text_ce/main/screenshots/flutter_parsed_text.png" width="360" alt="ParsedText styling mentions, phone numbers, emails, URLs and hashtags" />
+
 ## Switching from flutter_parsed_text
 
 ```yaml
 dependencies:
-  flutter_parsed_text_ce: ^2.3.2
+  flutter_parsed_text_ce: ^2.3.3
 ```
 
 ```dart
