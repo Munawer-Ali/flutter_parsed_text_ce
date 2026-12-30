@@ -1,6 +1,7 @@
 library flutter_parsed_text;
 
 import 'package:flutter/gestures.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 part 'src/parsed_text.dart';

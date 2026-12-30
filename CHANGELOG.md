@@ -1,3 +1,7 @@
+## 2.3.1
+
+* Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
+
 ## 2.3.0
 
 First release as `flutter_parsed_text_ce`, a maintained fork of `flutter_parsed_text` 2.2.1.

@@ -1,7 +1,7 @@
 name: flutter_parsed_text_ce
 description: >-
   Maintained fork of flutter_parsed_text. Parse text with regex into tappable, styled spans for Flutter: urls, emails, phones, mentions, hashtags.
-version: 2.3.0
+version: 2.3.1
 repository: https://github.com/Munawer-Ali/flutter_parsed_text_ce
 issue_tracker: https://github.com/Munawer-Ali/flutter_parsed_text_ce/issues
 topics:
