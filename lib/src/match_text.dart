@@ -1,4 +1,4 @@
-part of flutter_parsed_text;
+part of '../flutter_parsed_text.dart';
 
 enum ParsedType { EMAIL, PHONE, URL, CUSTOM }
 

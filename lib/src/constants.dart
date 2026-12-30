@@ -1,4 +1,4 @@
-part of flutter_parsed_text;
+part of '../flutter_parsed_text.dart';
 
 /// Email Regex - A predefined type for handling email matching
 const emailPattern = r"\b[\w\.-]+@[\w\.-]+\.\w{2,4}\b";

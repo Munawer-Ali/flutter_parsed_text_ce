@@ -1,4 +1,4 @@
-part of flutter_parsed_text;
+part of '../flutter_parsed_text.dart';
 
 /// Parse text and make them into multiple Flutter Text widgets
 class ParsedText extends StatefulWidget {

@@ -8,7 +8,7 @@ A maintained fork of [flutter_parsed_text](https://pub.dev/packages/flutter_pars
 
 ```yaml
 dependencies:
-  flutter_parsed_text_ce: ^2.3.0
+  flutter_parsed_text_ce: ^2.3.2
 ```
 
 ```dart
